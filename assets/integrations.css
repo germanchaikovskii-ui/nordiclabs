@@ -1,5 +1,5 @@
 .integrations {
-  padding: 20px 0 12px;
+  padding: 26px 0 16px;
   background: #f5f8f9;
   border-block: 1px solid #d1dde0;
   color: #163541;
@@ -7,21 +7,35 @@
 .integrations h2 {
   margin: 0 16px;
   text-align: center;
-  font: 600 clamp(16px, 2vw, 22px)/1.3 Arial, sans-serif;
+  font: 600 clamp(18px, 2vw, 24px)/1.25 Arial, sans-serif;
   letter-spacing: 0;
 }
-.integration-window { overflow: hidden; margin: 18px 0; }
+.integration-window { overflow: hidden; margin: 20px 0; }
 .integration-window:focus-visible { outline: 2px solid #19766d; outline-offset: -2px; }
 .integration-track ul {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  list-style: none; padding: 0; margin: 0; gap: 12px 0;
+  --integration-gap: clamp(10px, 1.2vw, 18px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  list-style: none;
+  padding: 0 16px;
+  margin: 0;
+  gap: var(--integration-gap);
 }
 .integration-track li {
-  display: grid; justify-items: center; align-content: center; gap: 8px;
-  padding-inline: clamp(22px, 3vw, 56px);
-  font: 500 12px/1.3 Arial, sans-serif; white-space: nowrap; color: #415864;
+  display: grid;
+  place-items: center;
+  min-height: 60px;
+  padding: 12px clamp(16px, 2vw, 30px);
+  border: 1px solid #d4e0e4;
+  border-radius: 10px;
+  background: #fff;
+  color: #163541;
+  font: 600 clamp(17px, 1.55vw, 23px)/1.25 system-ui, sans-serif;
+  letter-spacing: -.02em;
+  text-align: center;
 }
-.integration-track img { display: block; width: 136px; height: 46px; object-fit: contain; }
 .integration-track ul[aria-hidden] { display: none; }
 .integrations p {
   margin: 0 clamp(12px, 2vw, 32px);
@@ -30,7 +44,15 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .integrations.scrolling .integration-track { display: flex; width: max-content; animation: integration-scroll 36s linear infinite; }
-  .integrations.scrolling .integration-track ul { display: flex; flex-wrap: nowrap; min-width: 100vw; justify-content: space-around; }
+  .integrations.scrolling .integration-track ul {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    min-width: 100vw;
+    justify-content: space-around;
+    padding-inline: calc(var(--integration-gap) / 2);
+    white-space: nowrap;
+  }
   .integration-window:is(:hover, :focus-within) .integration-track { animation-play-state: paused; }
 }
 @keyframes integration-scroll { to { transform: translateX(-50%); } }
